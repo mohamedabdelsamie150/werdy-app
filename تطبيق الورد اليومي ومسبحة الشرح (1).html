@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>وِردي - الشرح والورد اليومي وأدعية الرزق</title>
+
+    <!-- إعدادات تطبيق الويب التقدمي (PWA) والشاشة الكاملة على الهاتف -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="وِردي">
+    <meta name="theme-color" content="#0F5132">
+
+    <!-- أيقونة التطبيق المدمجة (SVG) للهاتف والمتصفح -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E">
+    <link id="pwa-manifest" rel="manifest">
+    
+    <!-- خط Cairo للواجهة و Amiri Quran للنصوص القرآنية بالرسم العثماني -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        quran: ['Amiri Quran', 'serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* تحسينات عامة للهاتف */
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        .quran-text {
+            font-family: 'Amiri Quran', serif;
+            line-height: 2.3;
+        }
+        /* تنسيق صفحة المصحف المطابق للصورة المرفقة */
+        .mushaf-page {
+            background-color: #E8F4F5;
+            color: #0A0A0A;
+        }
+        .dark .mushaf-page {
+            background-color: #0F1E22;
+            color: #E8F0F0;
+        }
+        .mushaf-text {
+            font-family: 'Amiri Quran', serif;
+            text-align: justify;
+            text-align-last: center;
+            line-height: 2.4;
+            word-spacing: 1px;
+        }
+        .ayah-marker {
+            font-family: 'Amiri Quran', serif;
+            font-size: 0.95em;
+            margin: 0 3px;
+            display: inline-block;
+            color: #0A0A0A;
+        }
+        .dark .ayah-marker {
+            color: #D4AF37;
+        }
+        /* تأثير النقر على زر المسبحة */
+        .tasbih-btn:active {
+            transform: scale(0.94);
+        }
+        /* شريط التمرير المخفي */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* حركة ظهور ناعمة */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen pb-24">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="sticky top-0 z-30 bg-emerald-900 dark:bg-emerald-950 text-white shadow-md rounded-b-2xl">
+        <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+                    <i class="fa-solid fa-moon text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight">وِردي اليومي</h1>
+                    <p id="header-date" class="text-[11px] text-emerald-200 font-normal"></p>
+                </div>
+            </div>
+            
+            <button id="theme-toggle" onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" aria-label="تبديل الوضع الليلي">
+                <i id="theme-icon" class="fa-solid fa-moon text-amber-300"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-lg mx-auto px-4 pt-4">
+
+        <!-- إشعار Toast مخصص (بديل alert) -->
+        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-emerald-900 dark:bg-amber-600 text-white px-5 py-2.5 rounded-full shadow-xl text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 whitespace-nowrap">
+            <i class="fa-solid fa-circle-check text-amber-300 dark:text-white"></i>
+            <span id="toast-msg"></span>
+        </div>
+
+        <!-- ======================= 1. قسم سورة الشرح (40 مرة) ======================= -->
+        <section id="tab-sharh" class="tab-content fade-in space-y-4">
+            <!-- بطاقة النص القرآني -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-l from-emerald-800 via-amber-500 to-emerald-800"></div>
+                <div class="text-center mb-2">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+                        سُورَةُ الشَّرْحِ • مَكِّيَّةٌ
+                    </span>
+                </div>
+                <div class="text-center quran-text text-emerald-900 dark:text-amber-300 text-lg mb-1">
+                    بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+                </div>
+                <p class="quran-text text-center text-xl sm:text-2xl text-slate-800 dark:text-slate-100 leading-loose">
+                    أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿١﴾</span>
+                    وَوَضَعْنَا عَنكَ وِزْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿٢﴾</span>
+                    الَّذِي أَنقَضَ ظَهْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿٣﴾</span>
+                    وَرَفَعْنَا لَكَ ذِكْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿٤﴾</span>
+                    فَإِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="text-amber-600 dark:text-amber-400">﴿٥﴾</span>
+                    إِنَّ مَعَ الْعُسْرِ يُسْرًا <span class="text-amber-600 dark:text-amber-400">﴿٦﴾</span>
+                    فَإِذَا فَرَغْتَ فَانصَبْ <span class="text-amber-600 dark:text-amber-400">﴿٧﴾</span>
+                    وَإِلَىٰ رَبِّكَ فَارْغَب <span class="text-amber-600 dark:text-amber-400">﴿٨﴾</span>
+                </p>
+            </div>
+
+            <!-- بطاقة العداد التفاعلي (المسبحة) -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 text-center">
+                <!-- شريط التقدم -->
+                <div class="flex items-center justify-between text-xs font-bold mb-1.5 text-slate-600 dark:text-slate-400">
+                    <span>التقدم اليومي (الهدف: 40)</span>
+                    <span id="sharh-percent" class="text-emerald-800 dark:text-amber-400">0%</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mb-5">
+                    <div id="sharh-progress" class="h-full bg-gradient-to-l from-emerald-700 to-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <!-- رسالة التهنئة عند الإتمام -->
+                <div id="sharh-complete-msg" class="hidden mb-4 p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm font-bold">
+                    <i class="fa-solid fa-star text-amber-500 ml-1"></i>
+                    تقبل الله منك! أتممت قراءة سورة الشرح 40 مرة.
+                </div>
+
+                <!-- الزر الدائري الكبير -->
+                <div class="flex justify-center my-2">
+                    <button id="sharh-btn" onclick="incrementSharh()" class="tasbih-btn w-44 h-44 rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 dark:from-emerald-700 dark:to-emerald-900 text-white shadow-xl shadow-emerald-900/25 border-4 border-amber-400/50 flex flex-col items-center justify-center transition-transform select-none cursor-pointer">
+                        <span id="sharh-count" class="text-5xl font-extrabold tracking-tight text-amber-300">0</span>
+                        <span class="text-xs text-emerald-100 mt-1 font-semibold">من 40 مرة</span>
+                        <span class="text-[10px] text-emerald-300/80 mt-2"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغط للعد</span>
+                    </button>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="flex items-center justify-center gap-3 mt-5">
+                    <button onclick="resetSharh()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-950/40 dark:hover:text-red-400 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        إعادة التصفير
+                    </button>
+                    <button id="vibrate-toggle" onclick="toggleVibrate()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 text-xs font-bold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span id="vibrate-label">الاهتزاز: مفعل</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= 2. قسم الورد اليومي (يس، الواقعة، الملك) ======================= -->
+        <section id="tab-wird" class="tab-content hidden fade-in space-y-4">
+            <!-- شريط الإنجاز اليومي -->
+            <div id="wird-list-view" class="space-y-4">
+                <div class="bg-gradient-to-l from-emerald-900 to-emerald-800 dark:from-emerald-950 dark:to-emerald-900 text-white rounded-3xl p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h2 class="font-bold text-base">الورد اليومي</h2>
+                            <p class="text-xs text-emerald-200">يس • الواقعة • الملك</p>
+                        </div>
+                        <div class="text-left">
+                            <span id="wird-summary-count" class="text-2xl font-extrabold text-amber-300">0/3</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden mt-3">
+                        <div id="wird-summary-bar" class="h-full bg-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- قائمة السور -->
+                <div class="space-y-3">
+                    <!-- سورة يس -->
+                    <div onclick="openSurah(36, 'سورة يس', 'مكية • 83 آية')" class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-emerald-900/10 dark:border-slate-800 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div id="badge-36" class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+                                ٣٦
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-800 dark:text-slate-100">سورة يس</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">مكية • 83 آية</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="status-36" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">لم تُقرأ</span>
+                            <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- سورة الواقعة -->
+                    <div onclick="openSurah(56, 'سورة الواقعة', 'مكية • 96 آية')" class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-emerald-900/10 dark:border-slate-800 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div id="badge-56" class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+                                ٥٦
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-800 dark:text-slate-100">سورة الواقعة</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">مكية • 96 آية</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="status-56" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">لم تُقرأ</span>
+                            <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- سورة الملك -->
+                    <div onclick="openSurah(67, 'سورة الملك', 'مكية • 30 آية')" class="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-emerald-900/10 dark:border-slate-800 flex items-center justify-between cursor-pointer active:scale-[0.98] transition-all">
+                        <div class="flex items-center gap-3.5">
+                            <div id="badge-67" class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+                                ٦٧
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-800 dark:text-slate-100">سورة الملك</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">مكية • 30 آية</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="status-67" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">لم تُقرأ</span>
+                            <i class="fa-solid fa-chevron-left text-slate-400 text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- زر تصفير الورد يدوياً -->
+                <div class="text-center pt-2">
+                    <button onclick="resetWird()" class="text-xs text-slate-500 dark:text-slate-400 hover:text-red-500 underline">
+                        إعادة ضبط حالة الورد اليومي
+                    </button>
+                </div>
+            </div>
+
+            <!-- صفحة قراءة السورة -->
+            <div id="wird-reader-view" class="hidden space-y-4">
+                <!-- شريط أدوات القراءة -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-sm border border-emerald-900/10 dark:border-slate-800 flex items-center justify-between sticky top-[72px] z-20">
+                    <button onclick="closeSurahReader()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        رجوع
+                    </button>
+                    <h3 id="reader-title" class="font-bold text-sm text-emerald-900 dark:text-amber-300"></h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeFontSize(-2)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm" title="تصغير الخط">أ-</button>
+                        <button onclick="changeFontSize(2)" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm" title="تكبير الخط">أ+</button>
+                    </div>
+                </div>
+
+                <!-- حاوية النص القرآني -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 min-h-[300px]">
+                    <div id="reader-bismillah" class="text-center quran-text text-emerald-900 dark:text-amber-300 text-xl mb-3">
+                <!-- حاوية النص القرآني (بتنسيق المصحف العثماني المطابق للصورة المرفقة) -->
+                <div class="mushaf-page rounded-3xl px-5 py-6 shadow-sm border border-emerald-900/10 dark:border-slate-700 min-h-[300px]">
+                    <div id="reader-bismillah" class="text-center font-quran text-2xl sm:text-3xl mb-5 text-[#0A0A0A] dark:text-amber-300 leading-relaxed">
+                        بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
+                    </div>
+                    <div id="reader-loading" class="text-center py-12 text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-circle-notch fa-spin text-2xl text-emerald-700 dark:text-amber-400 mb-2"></i>
+                        <p class="text-sm font-semibold">جاري تحميل نص السورة الكامل...</p>
+                    </div>
+                    <div id="reader-error" class="hidden text-center py-10 text-red-600 dark:text-red-400 space-y-2">
+                        <i class="fa-solid fa-wifi text-2xl"></i>
+                        <p class="text-sm font-semibold">تعذر تحميل السورة. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+                        <button id="reader-retry-btn" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold">إعادة المحاولة</button>
+                    </div>
+                    <p id="reader-content" class="mushaf-text" style="font-size: 24px;"></p>
+                </div>
+
+                <!-- زر إتمام القراءة -->
+                <button id="mark-done-btn" onclick="markCurrentSurahDone()" class="w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2 transition-colors">
+                    <i class="fa-solid fa-check-circle text-amber-300"></i>
+                    تمت قراءة الورد اليوم
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================= 3. قسم أدعية الرزق والتوسيع ======================= -->
+        <section id="tab-duas" class="tab-content hidden fade-in space-y-4">
+            <div class="bg-gradient-to-l from-amber-600 to-amber-700 text-white rounded-3xl p-4 shadow-sm">
+                <h2 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-hands-praying"></i>
+                    أدعية الرزق والتوسيع الصحيحة
+                </h2>
+                <p class="text-xs text-amber-100 mt-0.5">أدعية ثابتة ومأثورة من القرآن الكريم والسنة النبوية الصحيحة.</p>
+            </div>
+
+            <div id="duas-container" class="space-y-3.5">
+                <!-- يتم توليد البطاقات عبر JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي الثابت (Bottom Navigation Bar) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe">
+        <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+            <button onclick="switchTab('sharh')" id="nav-sharh" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-800 dark:text-amber-400 font-bold">
+                <i class="fa-solid fa-hands-holding-circle text-lg"></i>
+                <span class="text-[11px]">الشرح (40)</span>
+            </button>
+            <button onclick="switchTab('wird')" id="nav-wird" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-book-quran text-lg"></i>
+                <span class="text-[11px]">الورد اليومي</span>
+            </button>
+            <button onclick="switchTab('duas')" id="nav-duas" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-hands-praying text-lg"></i>
+                <span class="text-[11px]">أدعية الرزق</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // ==================== البيانات الأساسية ====================
+        const DUAS_LIST = [
+            {
+                id: 'dua1',
+                text: 'اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ.',
+                source: 'حديث صحيح • رواه الترمذي'
+            },
+            {
+                id: 'dua2',
+                text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.',
+                source: 'حديث صحيح • رواه ابن ماجه (يُقال بعد صلاة الفجر)'
+            },
+            {
+                id: 'dua3',
+                text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ.',
+                source: 'حديث صحيح • رواه البخاري'
+            },
+            {
+                id: 'dua4',
+                text: 'اللَّهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَن تَشَاءُ وَتَنزِعُ الْمُلْكَ مِمَّن تَشَاءُ وَتُعِزُّ مَن تَشَاءُ وَتُذِلُّ مَن تَشَاءُ ۖ بِيَدِكَ الْخَيْرُ ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ.',
+                source: 'القرآن الكريم • سورة آل عمران: 26'
+            },
+            {
+                id: 'dua5',
+                text: 'اللَّهُمَّ رَبَّ السَّمَاوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالإِنْجِيلِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَيْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ... اقْضِ عَنَّا الدَّيْنَ، وَأَغْنِنَا مِنَ الْفَقْرِ.',
+                source: 'حديث صحيح • رواه مسلم'
+            },
+            {
+                id: 'dua6',
+                text: 'اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.',
+                source: 'سيد الاستغفار • رواه البخاري'
+            },
+            {
+                id: 'dua7',
+                text: 'رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ.',
+                source: 'القرآن الكريم • سورة القصص: 24'
+            },
+            {
+                id: 'dua8',
+                text: 'فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا * يُرْسِلِ السَّمَاءَ عَلَيْكُم مِّدْرَارًا * وَيُمْدِدْكُم بِأَمْوَالٍ وَبَنِينَ وَيَجْعَل لَّكُمْ جَنَّاتٍ وَيَجْعَل لَّكُمْ أَنْهَارًا.',
+                source: 'القرآن الكريم • سورة نوح: 10-12'
+            }
+        ];
+
+        const TODAY_KEY = new Date().toISOString().split('T')[0];
+        let currentSurahId = null;
+        let readerFontSize = parseInt(localStorage.getItem('wirdi_font_size')) || 22;
+        let vibrateEnabled = localStorage.getItem('wirdi_vibrate') !== 'false';
+
+        // ==================== التهيئة عند التحميل ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initPWAManifest();
+            initTheme();
+            setHeaderDate();
+            checkNewDayReset();
+            loadSharhState();
+            updateWirdUI();
+            renderDuas();
+            updateVibrateUI();
+        });
+
+        // ==================== توليد ملف Manifest ديناميكي للـ PWA ====================
+        function initPWAManifest() {
+            const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E";
+            const manifest = {
+                name: 'وِردي - الشرح والورد اليومي',
+                short_name: 'وِردي',
+                description: 'تطبيق الورد اليومي، سورة الشرح (40 مرة)، يس والواقعة والملك، وأدعية الرزق الصحيحة',
+                start_url: '.',
+                display: 'standalone',
+                background_color: '#E8F4F5',
+                theme_color: '#0F5132',
+                dir: 'rtl',
+                lang: 'ar',
+                icons: [
+                    {
+                        src: svgIcon,
+                        sizes: '192x192 512x512',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+            const manifestURL = URL.createObjectURL(blob);
+            document.getElementById('pwa-manifest').setAttribute('href', manifestURL);
+        }
+
+        function setHeaderDate() {
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            document.getElementById('header-date').textContent = new Date().toLocaleDateString('ar-EG', options);
+        }
+
+        function checkNewDayReset() {
+            const savedDate = localStorage.getItem('wirdi_last_date');
+            if (savedDate !== TODAY_KEY) {
+                localStorage.setItem('wirdi_last_date', TODAY_KEY);
+                localStorage.setItem('wirdi_done_surahs', JSON.stringify([]));
+                localStorage.setItem('wirdi_sharh_count', '0');
+            }
+        }
+
+        // ==================== الوضع الليلي / النهاري ====================
+        function initTheme() {
+            const saved = localStorage.getItem('wirdi_theme') || 'light';
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (saved === 'dark') {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-amber-300';
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-amber-300';
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('wirdi_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-icon').className = isDark
+                ? 'fa-solid fa-sun text-amber-300'
+                : 'fa-solid fa-moon text-amber-300';
+        }
+
+        // ==================== التنقل بين الأقسام ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-800', 'dark:text-amber-400', 'font-bold');
+                btn.classList.add('text-slate-400', 'dark:text-slate-500', 'font-semibold');
+            });
+            const activeBtn = document.getElementById('nav-' + tabName);
+            activeBtn.classList.remove('text-slate-400', 'dark:text-slate-500', 'font-semibold');
+            activeBtn.classList.add('text-emerald-800', 'dark:text-amber-400', 'font-bold');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== إشعار Toast ====================
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // ==================== 1. مسبحة سورة الشرح (40) ====================
+        function loadSharhState() {
+            const count = parseInt(localStorage.getItem('wirdi_sharh_count')) || 0;
+            updateSharhUI(count);
+        }
+
+        function incrementSharh() {
+            let count = parseInt(localStorage.getItem('wirdi_sharh_count')) || 0;
+            if (count >= 40) {
+                showToast('أتممت الـ 40 مرة اليوم، يمكنك إعادة التصفير للبدء من جديد');
+                return;
+            }
+            count++;
+            localStorage.setItem('wirdi_sharh_count', count.toString());
+            updateSharhUI(count);
+
+            if (vibrateEnabled && navigator.vibrate) {
+                navigator.vibrate(count === 40 ? [60, 40, 120] : 25);
+            }
+            if (count === 40) {
+                showToast('مبارك! أتممت قراءة سورة الشرح 40 مرة');
+            }
+        }
+
+        function updateSharhUI(count) {
+            const percent = Math.min(100, Math.round((count / 40) * 100));
+            document.getElementById('sharh-count').textContent = count;
+            document.getElementById('sharh-percent').textContent = percent + '%';
+            document.getElementById('sharh-progress').style.width = percent + '%';
+            
+            const msg = document.getElementById('sharh-complete-msg');
+            if (count >= 40) {
+                msg.classList.remove('hidden');
+            } else {
+                msg.classList.add('hidden');
+            }
+        }
+
+        function resetSharh() {
+            localStorage.setItem('wirdi_sharh_count', '0');
+            updateSharhUI(0);
+            showToast('تم تصفير العداد');
+        }
+
+        function toggleVibrate() {
+            vibrateEnabled = !vibrateEnabled;
+            localStorage.setItem('wirdi_vibrate', vibrateEnabled);
+            updateVibrateUI();
+        }
+
+        function updateVibrateUI() {
+            document.getElementById('vibrate-label').textContent = vibrateEnabled ? 'الاهتزاز: مفعل' : 'الاهتزاز: متوقف';
+        }
+
+        // ==================== 2. الورد اليومي (يس، الواقعة، الملك) ====================
+        function getDoneSurahs() {
+            try {
+                return JSON.parse(localStorage.getItem('wirdi_done_surahs')) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function updateWirdUI() {
+            const done = getDoneSurahs();
+            const count = done.length;
+            document.getElementById('wird-summary-count').textContent = `${count}/3`;
+            document.getElementById('wird-summary-bar').style.width = `${Math.round((count / 3) * 100)}%`;
+
+            [36, 56, 67].forEach(id => {
+                const statusEl = document.getElementById(`status-${id}`);
+                const badgeEl = document.getElementById(`badge-${id}`);
+                if (done.includes(id)) {
+                    statusEl.textContent = 'تمت ✅';
+                    statusEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300';
+                    badgeEl.className = 'w-11 h-11 rounded-2xl bg-emerald-800 text-amber-300 font-bold flex items-center justify-center';
+                } else {
+                    statusEl.textContent = 'لم تُقرأ';
+                    statusEl.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+                    badgeEl.className = 'w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold flex items-center justify-center border border-emerald-200 dark:border-emerald-800';
+                }
+            });
+        }
+
+        function toArabicNumber(num) {
+            return num.toString().replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+
+        async function openSurah(surahId, title) {
+            currentSurahId = surahId;
+            document.getElementById('wird-list-view').classList.add('hidden');
+            document.getElementById('wird-reader-view').classList.remove('hidden');
+            document.getElementById('reader-title').textContent = title;
+            
+            const contentEl = document.getElementById('reader-content');
+            const loadingEl = document.getElementById('reader-loading');
+            const errorEl = document.getElementById('reader-error');
+
+            contentEl.style.fontSize = readerFontSize + 'px';
+            contentEl.innerHTML = '';
+            errorEl.classList.add('hidden');
+
+            updateDoneButtonState();
+
+            // تحديث مفتاح الكاش إلى v3 لضمان تحديث النص وعرض البسملة مرة واحدة في الأعلى فوراً
+            const cacheKey = `wirdi_surah_cache_v3_${surahId}`;
+            const cached = localStorage.getItem(cacheKey);
+            if (cached) {
+                loadingEl.classList.add('hidden');
+                contentEl.innerHTML = cached;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            loadingEl.classList.remove('hidden');
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/quran-uthmani`);
+                if (!res.ok) throw new Error('Network error');
+                const json = await res.json();
+                const ayahs = json.data.ayahs;
+                
+                // تعبير نمطي مرن لإزالة البسملة بجميع أشكالها وتشكيلاتها في اليونيكود العثماني من بداية الآية الأولى
+                const basmalaRegex = /^[\u061C\u200E\u200F\uFEFF\s]*بِسْمِ\s+[\u0671ا]للَّهِ\s+[\u0671ا]لرَّحْمَ[\u0640\u0670\u064E]+نِ\s+[\u0671ا]لرَّحِيمِ[\s\u061C\u200E\u200F]*/u;
+
+                let html = '';
+                ayahs.forEach((ayah, index) => {
+                    let text = ayah.text.trim();
+                    if (index === 0) {
+                        text = text.replace(basmalaRegex, '').trim();
+                    }
+                    // استخدام علامة الآية العثمانية ۝ مع الرقم العربي الهندي
+                    html += `${text} <span class="ayah-marker">\u06DD${toArabicNumber(ayah.numberInSurah)}</span> `;
+                });
+
+                localStorage.setItem(cacheKey, html);
+                loadingEl.classList.add('hidden');
+                contentEl.innerHTML = html;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) {
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                document.getElementById('reader-retry-btn').onclick = () => openSurah(surahId, title);
+            }
+        }
+
+        function closeSurahReader() {
+            document.getElementById('wird-reader-view').classList.add('hidden');
+            document.getElementById('wird-list-view').classList.remove('hidden');
+            currentSurahId = null;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeFontSize(delta) {
+            readerFontSize = Math.min(34, Math.max(16, readerFontSize + delta));
+            localStorage.setItem('wirdi_font_size', readerFontSize);
+            document.getElementById('reader-content').style.fontSize = readerFontSize + 'px';
+        }
+
+        function updateDoneButtonState() {
+            const done = getDoneSurahs();
+            const btn = document.getElementById('mark-done-btn');
+            if (done.includes(currentSurahId)) {
+                btn.innerHTML = '<i class="fa-solid fa-circle-check text-amber-300"></i> تمت قراءة هذه السورة اليوم';
+                btn.className = 'w-full py-3.5 rounded-2xl bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-check-circle text-amber-300"></i> تحديد: تمت قراءة الورد اليوم';
+                btn.className = 'w-full py-3.5 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-2';
+            }
+        }
+
+        function markCurrentSurahDone() {
+            if (!currentSurahId) return;
+            let done = getDoneSurahs();
+            if (!done.includes(currentSurahId)) {
+                done.push(currentSurahId);
+                localStorage.setItem('wirdi_done_surahs', JSON.stringify(done));
+                showToast('تقبل الله قراءتك! تم حفظ الإنجاز');
+            } else {
+                done = done.filter(id => id !== currentSurahId);
+                localStorage.setItem('wirdi_done_surahs', JSON.stringify(done));
+                showToast('تم إلغاء التحديد');
+            }
+            updateDoneButtonState();
+            updateWirdUI();
+        }
+
+        function resetWird() {
+            localStorage.setItem('wirdi_done_surahs', JSON.stringify([]));
+            updateWirdUI();
+            showToast('تمت إعادة ضبط حالة الورد اليومي');
+        }
+
+        // ==================== 3. أدعية الرزق والتوسيع ====================
+        function getDuaCounts() {
+            try {
+                return JSON.parse(localStorage.getItem('wirdi_dua_counts')) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function renderDuas() {
+            const container = document.getElementById('duas-container');
+            const counts = getDuaCounts();
+            container.innerHTML = DUAS_LIST.map(dua => `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 space-y-3">
+                    <p class="quran-text text-lg sm:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">
+                        ${dua.text}
+                    </p>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 gap-2">
+                        <span class="text-[11px] text-emerald-800 dark:text-emerald-400 font-semibold">${dua.source}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="copyDua('${dua.id}')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:text-emerald-700" title="نسخ الدعاء">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button onclick="incrementDua('${dua.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-900 dark:text-amber-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                <span id="dua-count-${dua.id}">${counts[dua.id] || 0}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function incrementDua(id) {
+            const counts = getDuaCounts();
+            counts[id] = (counts[id] || 0) + 1;
+            localStorage.setItem('wirdi_dua_counts', JSON.stringify(counts));
+            document.getElementById(`dua-count-${id}`).textContent = counts[id];
+            if (vibrateEnabled && navigator.vibrate) navigator.vibrate(20);
+        }
+
+        function copyDua(id) {
+            const dua = DUAS_LIST.find(d => d.id === id);
+            if (!dua) return;
+            const textToCopy = `${dua.text}\n(${dua.source})`;
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم نسخ الدعاء بنجاح');
+        }
+    </script>
+</body>
+</html>
