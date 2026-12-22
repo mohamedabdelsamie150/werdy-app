@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" class="light">
 <head>
@@ -12,9 +13,9 @@
     <meta name="apple-mobile-web-app-title" content="وِردي">
     <meta name="theme-color" content="#0F5132">
 
-    <!-- أيقونة التطبيق المدمجة (SVG) للهاتف والمتصفح -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E">
+    <!-- أيقونة التطبيق (اللوجو الجديد ./logo.jpg) للهاتف والمتصفح -->
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link rel="apple-touch-icon" href="./logo.jpg">
     <link id="pwa-manifest" rel="manifest">
     
     <!-- خط Cairo للواجهة و Amiri Quran للنصوص القرآنية بالرسم العثماني -->
@@ -63,6 +64,7 @@
         .quran-text {
             font-family: 'Amiri Quran', serif;
             line-height: 2.3;
+            font-weight: 700;
         }
         /* تنسيق صفحة المصحف المطابق للصورة المرفقة */
         .mushaf-page {
@@ -75,6 +77,7 @@
         }
         .mushaf-text {
             font-family: 'Amiri Quran', serif;
+            font-weight: 700;
             text-align: justify;
             text-align-last: center;
             line-height: 2.4;
@@ -82,6 +85,7 @@
         }
         .ayah-marker {
             font-family: 'Amiri Quran', serif;
+            font-weight: 700;
             font-size: 0.95em;
             margin: 0 3px;
             display: inline-block;
@@ -118,9 +122,7 @@
     <header class="sticky top-0 z-30 bg-emerald-900 dark:bg-emerald-950 text-white shadow-md rounded-b-2xl">
         <div class="max-w-lg mx-auto px-4 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
-                    <i class="fa-solid fa-moon text-lg"></i>
-                </div>
+                <img src="./logo.jpg" alt="وِردي" class="w-9 h-9 rounded-xl object-cover border border-amber-400/40" onerror="this.style.display='none'">
                 <div>
                     <h1 class="font-bold text-lg leading-tight">وِردي اليومي</h1>
                     <p id="header-date" class="text-[11px] text-emerald-200 font-normal"></p>
@@ -152,10 +154,10 @@
                         سُورَةُ الشَّرْحِ • مَكِّيَّةٌ
                     </span>
                 </div>
-                <div class="text-center quran-text text-emerald-900 dark:text-amber-300 text-lg mb-1">
+                <div class="text-center quran-text text-emerald-900 dark:text-amber-300 text-lg mb-1 font-bold">
                     بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                 </div>
-                <p class="quran-text text-center text-xl sm:text-2xl text-slate-800 dark:text-slate-100 leading-loose">
+                <p class="quran-text font-bold text-center text-xl sm:text-2xl text-slate-900 dark:text-white leading-loose">
                     أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿١﴾</span>
                     وَوَضَعْنَا عَنكَ وِزْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿٢﴾</span>
                     الَّذِي أَنقَضَ ظَهْرَكَ <span class="text-amber-600 dark:text-amber-400">﴿٣﴾</span>
@@ -308,7 +310,7 @@
                     <div id="reader-bismillah" class="text-center quran-text text-emerald-900 dark:text-amber-300 text-xl mb-3">
                 <!-- حاوية النص القرآني (بتنسيق المصحف العثماني المطابق للصورة المرفقة) -->
                 <div class="mushaf-page rounded-3xl px-5 py-6 shadow-sm border border-emerald-900/10 dark:border-slate-700 min-h-[300px]">
-                    <div id="reader-bismillah" class="text-center font-quran text-2xl sm:text-3xl mb-5 text-[#0A0A0A] dark:text-amber-300 leading-relaxed">
+                    <div id="reader-bismillah" class="text-center font-quran font-bold text-2xl sm:text-3xl mb-5 text-[#0A0A0A] dark:text-amber-300 leading-relaxed">
                         بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ
                     </div>
                     <div id="reader-loading" class="text-center py-12 text-slate-500 dark:text-slate-400">
@@ -346,11 +348,45 @@
             </div>
         </section>
 
+        <!-- ======================= 4. قسم التحصين (آيات وأحاديث الحماية من السحر) ======================= -->
+        <section id="tab-ruqyah" class="tab-content hidden fade-in space-y-4">
+            <div class="bg-gradient-to-l from-teal-800 to-emerald-900 text-white rounded-3xl p-4 shadow-sm">
+                <h2 class="font-bold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                    آيات وأحاديث التحصين وإبطال السحر
+                </h2>
+                <p class="text-xs text-emerald-100 mt-1.5 leading-relaxed font-semibold">
+                    تُقرأ هذه الآيات بنية التحصين والشفاء (ويُستحب النفث في اليدين والمسح بهما على الجسد أو القراءة على ماء للشرب والاغتسال).
+                </p>
+            </div>
+
+            <!-- أولاً: الآيات القرآنية -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-sm text-emerald-900 dark:text-amber-300 flex items-center gap-2 px-1">
+                    <i class="fa-solid fa-book-open text-amber-500"></i>
+                    أولاً: الآيات القرآنية للتحصين وإبطال السحر
+                </h3>
+                <div id="ruqyah-verses-container" class="space-y-3.5"></div>
+            </div>
+
+            <!-- ثانياً: الأحاديث والأدعية النبوية الصحيحة -->
+            <div class="space-y-3 pt-2">
+                <h3 class="font-bold text-sm text-emerald-900 dark:text-amber-300 flex items-center gap-2 px-1">
+                    <i class="fa-solid fa-mosque text-amber-500"></i>
+                    ثانياً: الأحاديث والأدعية النبوية الصحيحة
+                </h3>
+                <p class="text-[11px] text-slate-600 dark:text-slate-400 px-1 font-semibold">
+                    هذه الأذكار ثابتة في الصحيحين (البخاري ومسلم) ولها أثر عظيم في دفع الضر قبل وقوعه ورفعه بعد وقوعه.
+                </p>
+                <div id="ruqyah-hadiths-container" class="space-y-3.5"></div>
+            </div>
+        </section>
+
     </main>
 
     <!-- شريط التنقل السفلي الثابت (Bottom Navigation Bar) -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe">
-        <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+        <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
             <button onclick="switchTab('sharh')" id="nav-sharh" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-800 dark:text-amber-400 font-bold">
                 <i class="fa-solid fa-hands-holding-circle text-lg"></i>
                 <span class="text-[11px]">الشرح (40)</span>
@@ -362,6 +398,10 @@
             <button onclick="switchTab('duas')" id="nav-duas" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
                 <i class="fa-solid fa-hands-praying text-lg"></i>
                 <span class="text-[11px]">أدعية الرزق</span>
+            </button>
+            <button onclick="switchTab('ruqyah')" id="nav-ruqyah" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 font-semibold">
+                <i class="fa-solid fa-shield-halved text-lg"></i>
+                <span class="text-[11px]">التحصين</span>
             </button>
         </div>
     </nav>
@@ -411,6 +451,96 @@
             }
         ];
 
+        const RUQYAH_VERSES = [
+            {
+                id: 'rq_v1',
+                title: 'أولاً: سورة الفاتحة (تُقرأ 7 مرات)',
+                text: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾',
+                source: 'القرآن الكريم • الفاتحة (أم الكتاب والرقية الشافية)',
+                target: 7
+            },
+            {
+                id: 'rq_v2',
+                title: 'ثانياً: آية الكرسي (سورة البقرة - آية ٢٥٥)',
+                text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴿٢٥٥﴾',
+                source: 'سورة البقرة: 255 • حافظ من الشيطان حتى يصبح',
+                target: 1
+            },
+            {
+                id: 'rq_v3',
+                title: 'ثالثاً: خواتيم سورة البقرة (الآيتان ٢٨٥ - ٢٨٦)',
+                text: 'آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ﴿٢٨٥﴾ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ ﴿٢٨٦﴾',
+                source: 'سورة البقرة: 285-286 • من قرأهما في ليلة كفتاه من كل شر',
+                target: 1
+            },
+            {
+                id: 'rq_v4',
+                title: 'آيات إبطال السحر من سورة الأعراف (117-122)',
+                text: '﴿وَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنْ أَلْقِ عَصَاكَ ۖ فَإِذَا هِيَ تَلْقَفُ مَا يَأْفِكُونَ * فَوَقَعَ الْحَقُّ وَبَطَلَ مَا كَانُوا يَعْمَلُونَ * فَغُلِبُوا هُنَالِكَ وَانقَلَبُوا صَاغِرِينَ﴾',
+                source: 'سورة الأعراف: 117-122',
+                target: 1
+            },
+            {
+                id: 'rq_v5',
+                title: 'آيات إبطال السحر من سورة يونس (81-82)',
+                text: '﴿فَلَمَّا أَلْقَوْا قَالَ مُوسَىٰ مَا جِئْتُم بِهِ السِّحْرُ ۖ إِنَّ اللَّهَ سَيُبْطِلُهُ ۖ إِنَّ اللَّهَ لَا يُصْلِحُ عَمَلَ الْمُفْسِدِينَ * وَيُحِقُّ اللَّهُ الْحَقَّ بِكَلِمَاتِهِ وَلَوْ كَرِهَ الْمُجْرِمُونَ﴾',
+                source: 'سورة يونس: 81-82',
+                target: 1
+            },
+            {
+                id: 'rq_v6',
+                title: 'آيات إبطال السحر من سورة طه (69)',
+                text: '﴿وَأَلْقِ مَا فِي يَمِينِكَ تَلْقَفْ مَا صَنَعُوا ۖ إِنَّمَا صَنَعُوا كَيْدُ سَاحِرٍ ۖ وَلَا يُفْلِحُ السَّاحِرُ حَيْثُ أَتَىٰ﴾',
+                source: 'سورة طه: 69',
+                target: 1
+            },
+            {
+                id: 'rq_v7',
+                title: 'المعوذات (الإخلاص، الفلق، الناس)',
+                text: 'تُقرأ 3 مرات في الصباح والمساء وعند النوم، وهي أعظم ما يُتعوّذ به.',
+                source: 'سورة الإخلاص • الفلق • الناس',
+                target: 3
+            }
+        ];
+
+        const RUQYAH_HADITHS = [
+            {
+                id: 'rq_h1',
+                title: '1. التحصين الشامل من كل شر (صباحاً ومساءً)',
+                text: '«بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ»',
+                source: 'ثلاث مرات صباحاً ومساءً • من قالها لم يضره شيء',
+                target: 3
+            },
+            {
+                id: 'rq_h2',
+                title: '2. الاستعاذة بكلمات الله التامات',
+                text: '«أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ»',
+                source: 'ثلاث مرات مساءً وعند دخول أي مكان',
+                target: 3
+            },
+            {
+                id: 'rq_h3',
+                title: '3. التعوذ من الشياطين والهوام والعين',
+                text: '«أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ، مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ»',
+                source: 'كان النبي ﷺ يعوّذ بها الحسن والحسين',
+                target: 1
+            },
+            {
+                id: 'rq_h4',
+                title: '4. الحفظ من الشيطان طوال اليوم',
+                text: '«لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»',
+                source: 'مائة مرة في اليوم • حرز من الشيطان حتى يمسي',
+                target: 100
+            },
+            {
+                id: 'rq_h5',
+                title: '5. دعاء الكرب ودفع الأذى',
+                text: '«حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ»',
+                source: 'تُقال بيقين وتفويض • كفى الله بها شرور الخلق',
+                target: 1
+            }
+        ];
+
         const TODAY_KEY = new Date().toISOString().split('T')[0];
         let currentSurahId = null;
         let readerFontSize = parseInt(localStorage.getItem('wirdi_font_size')) || 22;
@@ -425,16 +555,16 @@
             loadSharhState();
             updateWirdUI();
             renderDuas();
+            renderRuqyah();
             updateVibrateUI();
         });
 
         // ==================== توليد ملف Manifest ديناميكي للـ PWA ====================
         function initPWAManifest() {
-            const svgIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F5132'/%3E%3Ccircle cx='256' cy='256' r='190' fill='none' stroke='%23D4AF37' stroke-width='10' stroke-opacity='0.4'/%3E%3Cpath d='M310 156a124 124 0 1 0 56 226 104 104 0 1 1-56-226z' fill='%23E8F4F5'/%3E%3Cpolygon points='338,162 350,192 382,194 358,215 365,246 338,230 311,246 318,215 294,194 326,192' fill='%23D4AF37'/%3E%3C/svg%3E";
             const manifest = {
                 name: 'وِردي - الشرح والورد اليومي',
                 short_name: 'وِردي',
-                description: 'تطبيق الورد اليومي، سورة الشرح (40 مرة)، يس والواقعة والملك، وأدعية الرزق الصحيحة',
+                description: 'تطبيق الورد اليومي، سورة الشرح (40 مرة)، يس والواقعة والملك، أدعية الرزق والتحصين من السحر',
                 start_url: '.',
                 display: 'standalone',
                 background_color: '#E8F4F5',
@@ -443,9 +573,9 @@
                 lang: 'ar',
                 icons: [
                     {
-                        src: svgIcon,
+                        src: './logo.jpg',
                         sizes: '192x192 512x512',
-                        type: 'image/svg+xml',
+                        type: 'image/jpeg',
                         purpose: 'any maskable'
                     }
                 ]
@@ -726,11 +856,11 @@
             const counts = getDuaCounts();
             container.innerHTML = DUAS_LIST.map(dua => `
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 space-y-3">
-                    <p class="quran-text text-lg sm:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <p class="quran-text font-bold text-lg sm:text-xl text-slate-900 dark:text-white leading-relaxed">
                         ${dua.text}
                     </p>
                     <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 gap-2">
-                        <span class="text-[11px] text-emerald-800 dark:text-emerald-400 font-semibold">${dua.source}</span>
+                        <span class="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold">${dua.source}</span>
                         <div class="flex items-center gap-2 shrink-0">
                             <button onclick="copyDua('${dua.id}')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:text-emerald-700" title="نسخ الدعاء">
                                 <i class="fa-regular fa-copy"></i>
@@ -765,6 +895,131 @@
             document.body.removeChild(temp);
             showToast('تم نسخ الدعاء بنجاح');
         }
+
+        // ==================== 4. قسم التحصين وإبطال السحر ====================
+        function getRuqyahCounts() {
+            try {
+                return JSON.parse(localStorage.getItem('wirdi_ruqyah_counts')) || {};
+            } catch {
+                return {};
+            }
+        }
+
+        function createRuqyahCard(item, counts) {
+            const count = counts[item.id] || 0;
+            const targetBadge = item.target > 1 ? ` / ${item.target}` : '';
+            const percent = item.target > 1 ? Math.min(100, Math.round((count / item.target) * 100)) : 0;
+            const progressHtml = item.target > 1 ? `
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="ruqyah-bar-${item.id}" class="h-full bg-gradient-to-l from-teal-600 to-amber-500 rounded-full transition-all duration-300" style="width: ${percent}%"></div>
+                </div>
+            ` : '';
+            return `
+                <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-sm border border-emerald-900/10 dark:border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="text-xs font-bold text-teal-800 dark:text-amber-400">
+                            ${item.title}
+                        </div>
+                        ${item.target > 1 ? `
+                            <button onclick="resetRuqyah('${item.id}', ${item.target})" class="text-[11px] text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1" title="إعادة تصفير العداد">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                تصفير
+                            </button>
+                        ` : ''}
+                    </div>
+                    <p class="quran-text font-bold text-xl sm:text-2xl text-slate-900 dark:text-white leading-loose">
+                        ${item.text}
+                    </p>
+                    ${progressHtml}
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 gap-2">
+                        <span class="text-[11px] text-emerald-800 dark:text-emerald-400 font-bold">${item.source}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="copyRuqyah('${item.id}')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs hover:text-emerald-700" title="نسخ">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                            <button onclick="incrementRuqyah('${item.id}', ${item.target})" class="px-3.5 py-1.5 rounded-xl bg-teal-50 dark:bg-teal-950/70 text-teal-900 dark:text-amber-300 border border-teal-200 dark:border-teal-800 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                                <span id="ruqyah-count-${item.id}">${count}${targetBadge}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRuqyah() {
+            const counts = getRuqyahCounts();
+            document.getElementById('ruqyah-verses-container').innerHTML =
+                RUQYAH_VERSES.map(item => createRuqyahCard(item, counts)).join('');
+            document.getElementById('ruqyah-hadiths-container').innerHTML =
+                RUQYAH_HADITHS.map(item => createRuqyahCard(item, counts)).join('');
+        }
+
+        function incrementRuqyah(id, target) {
+            const counts = getRuqyahCounts();
+            counts[id] = (counts[id] || 0) + 1;
+            localStorage.setItem('wirdi_ruqyah_counts', JSON.stringify(counts));
+            const targetBadge = target > 1 ? ` / ${target}` : '';
+            document.getElementById(`ruqyah-count-${id}`).textContent = `${counts[id]}${targetBadge}`;
+            const barEl = document.getElementById(`ruqyah-bar-${id}`);
+            if (barEl && target > 1) {
+                barEl.style.width = `${Math.min(100, Math.round((counts[id] / target) * 100))}%`;
+            }
+            if (vibrateEnabled && navigator.vibrate) {
+                navigator.vibrate(counts[id] === target ? [50, 30, 80] : 20);
+            }
+            if (counts[id] === target && target > 1) {
+                showToast('تقبل الله منك! أتممت العدد المطلوب');
+            }
+        }
+
+        function resetRuqyah(id, target) {
+            const counts = getRuqyahCounts();
+            counts[id] = 0;
+            localStorage.setItem('wirdi_ruqyah_counts', JSON.stringify(counts));
+            const targetBadge = target > 1 ? ` / ${target}` : '';
+            document.getElementById(`ruqyah-count-${id}`).textContent = `0${targetBadge}`;
+            const barEl = document.getElementById(`ruqyah-bar-${id}`);
+            if (barEl) barEl.style.width = '0%';
+            showToast('تم تصفير العداد');
+        }
+
+        function renderRuqyah() {
+            const counts = getRuqyahCounts();
+            document.getElementById('ruqyah-verses-container').innerHTML =
+                RUQYAH_VERSES.map(item => createRuqyahCard(item, counts)).join('');
+            document.getElementById('ruqyah-hadiths-container').innerHTML =
+                RUQYAH_HADITHS.map(item => createRuqyahCard(item, counts)).join('');
+        }
+
+        function incrementRuqyah(id, target) {
+            const counts = getRuqyahCounts();
+            counts[id] = (counts[id] || 0) + 1;
+            localStorage.setItem('wirdi_ruqyah_counts', JSON.stringify(counts));
+            const targetBadge = target > 1 ? ` / ${target}` : '';
+            document.getElementById(`ruqyah-count-${id}`).textContent = `${counts[id]}${targetBadge}`;
+            if (vibrateEnabled && navigator.vibrate) {
+                navigator.vibrate(counts[id] === target ? [50, 30, 80] : 20);
+            }
+            if (counts[id] === target && target > 1) {
+                showToast('تقبل الله منك! أتممت العدد المطلوب');
+            }
+        }
+
+        function copyRuqyah(id) {
+            const allItems = [...RUQYAH_VERSES, ...RUQYAH_HADITHS];
+            const item = allItems.find(x => x.id === id);
+            if (!item) return;
+            const textToCopy = `${item.title}\n${item.text}\n(${item.source})`;
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('تم النسخ بنجاح');
+        }
     </script>
 </body>
 </html>
+```
